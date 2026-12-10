@@ -1124,29 +1124,8 @@ export function PartPickerSidebar({
           ))}
         </div>
 
-        <div className="mt-2.5 flex items-center gap-1.5">
-          <button
-            type="button"
-            aria-expanded={filtersOpen}
-            aria-controls={filtersId}
-            onClick={() => setFiltersOpen((o) => !o)}
-            className={clsx(
-              'flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold',
-              filtersOpen || activeFilterCount > 0
-                ? 'border-teal bg-teal-soft text-teal'
-                : 'border-line text-ink-2 hover:border-line-strong hover:text-ink',
-            )}
-          >
-            <SlidersHorizontal className="size-3.5" aria-hidden="true" />
-            Filters
-            {activeFilterCount > 0 ? (
-              <span className="min-w-4 rounded-full bg-teal px-1 font-mono text-[10.5px] leading-4 text-on-accent tabular-nums">
-                {activeFilterCount}
-              </span>
-            ) : null}
-            <ChevronDown className={clsx('size-3.5 transition-transform', filtersOpen && 'rotate-180')} aria-hidden="true" />
-          </button>
-          <div role="group" aria-label="Compatibility with this build" className="flex min-w-0 flex-1 rounded-md border border-line bg-surface-2 p-0.5">
+        <div className="mt-2.5 flex flex-col gap-1.5">
+          <div role="group" aria-label="Compatibility with this build" className="flex w-full rounded-md border border-line bg-surface-2 p-0.5">
             {statusOptions.map((option) => {
               const active = statusFilter === option.value;
               const count = statusCounts[option.value];
@@ -1158,11 +1137,11 @@ export function PartPickerSidebar({
                   title={option.title}
                   onClick={() => setStatusFilter(option.value)}
                   className={clsx(
-                    'flex min-w-0 flex-auto cursor-pointer items-center justify-center gap-1 rounded-[5px] px-1 py-0.5 text-[11.5px] font-medium whitespace-nowrap',
+                    'flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-[5px] px-1.5 py-1 text-[11.5px] font-medium whitespace-nowrap',
                     active ? 'bg-surface text-ink shadow-bench' : 'text-muted hover:text-ink',
                   )}
                 >
-                  <span className="truncate">{option.label}</span>
+                  <span>{option.label}</span>
                   <span
                     className={clsx(
                       'font-mono text-[10.5px] tabular-nums',
@@ -1178,6 +1157,38 @@ export function PartPickerSidebar({
                 </button>
               );
             })}
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              aria-controls={filtersId}
+              onClick={() => setFiltersOpen((o) => !o)}
+              className={clsx(
+                'flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold',
+                filtersOpen || activeFilterCount > 0
+                  ? 'border-teal bg-teal-soft text-teal'
+                  : 'border-line text-ink-2 hover:border-line-strong hover:text-ink',
+              )}
+            >
+              <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+              Parametric filters
+              {activeFilterCount > 0 ? (
+                <span className="min-w-4 rounded-full bg-teal px-1 font-mono text-[10.5px] leading-4 text-on-accent tabular-nums">
+                  {activeFilterCount}
+                </span>
+              ) : null}
+              <ChevronDown className={clsx('size-3.5 transition-transform', filtersOpen && 'rotate-180')} aria-hidden="true" />
+            </button>
+            {activeFilterCount > 0 || filters.sort !== 'relevance' ? (
+              <button
+                type="button"
+                onClick={() => setFilters(DEFAULT_FILTERS)}
+                className="cursor-pointer text-[11.5px] font-medium text-teal hover:underline"
+              >
+                Reset
+              </button>
+            ) : null}
           </div>
         </div>
 

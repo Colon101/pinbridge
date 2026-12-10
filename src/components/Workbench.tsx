@@ -1098,7 +1098,7 @@ export function Workbench() {
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed inset-x-0 bottom-3 z-[80] flex flex-col items-center gap-2 px-3 lg:bottom-5"
+        className="pointer-events-none fixed inset-x-0 top-[62px] z-[80] flex flex-col items-center gap-2 px-3 lg:left-auto lg:right-4 lg:items-end"
       >
         {toasts.map((t) => (
           <div
