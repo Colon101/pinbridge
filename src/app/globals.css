@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------------
+ * PinBridge — Benchtop Schematic design tokens
+ * Raw values live on :root / .dark; Tailwind utilities map to them below
+ * (e.g. bg-bg, bg-surface, text-ink, text-muted, border-line, text-teal,
+ *  bg-amber/10, text-crimson, text-cobalt, font-sans, font-mono).
+ * ---------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --pb-bg: #f7f8fa; /* drafting alabaster */
+  --pb-surface: #ffffff; /* pure surface */
+  --pb-surface-2: #eef1f5; /* sunken panel / table header */
+  --pb-grid: #e3e7ee; /* drafting grid lines */
+  --pb-line: #d5dbe4; /* hairline borders */
+  --pb-line-strong: #b4bdca;
+
+  /* Ink */
+  --pb-ink: #14181f; /* graphite ink */
+  --pb-ink-2: #3a4250; /* secondary text */
+  --pb-muted: #677283; /* captions, labels */
+
+  /* Signal palette */
+  --pb-teal: #0f6b54; /* soldermask forest teal — primary / pass */
+  --pb-teal-soft: #e3f1ec;
+  --pb-amber: #b45309; /* copper amber — warning / power */
+  --pb-amber-soft: #fcf0e1;
+  --pb-crimson: #c81e1e; /* arc-fault crimson — error */
+  --pb-crimson-soft: #fbe7e7;
+  --pb-cobalt: #1d4ed8; /* signal cobalt — info / data lines */
+  --pb-cobalt-soft: #e5ecfc;
+
+  --pb-on-accent: #ffffff;
+  --pb-focus: #1d4ed8;
+  --pb-shadow: 0 1px 2px rgb(20 24 31 / 0.06), 0 1px 1px rgb(20 24 31 / 0.04);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --pb-bg: #0d1117; /* matte PCB dark */
+  --pb-surface: #161b22; /* bench surface */
+  --pb-surface-2: #1c232c;
+  --pb-grid: #1b222b;
+  --pb-line: #2a323d;
+  --pb-line-strong: #3b4552;
+
+  --pb-ink: #e6edf3; /* crisp silkscreen */
+  --pb-ink-2: #c2cbd5;
+  --pb-muted: #8b96a3;
+
+  --pb-teal: #2ea07a; /* soldermask emerald */
+  --pb-teal-soft: #12302a;
+  --pb-amber: #e0a040; /* tinned copper */
+  --pb-amber-soft: #33260f;
+  --pb-crimson: #f26b6b; /* arc flash */
+  --pb-crimson-soft: #3a1618;
+  --pb-cobalt: #6e9bff; /* signal trace */
+  --pb-cobalt-soft: #16223f;
+
+  --pb-on-accent: #0d1117;
+  --pb-focus: #6e9bff;
+  --pb-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--pb-bg);
+  --color-surface: var(--pb-surface);
+  --color-surface-2: var(--pb-surface-2);
+  --color-grid: var(--pb-grid);
+  --color-line: var(--pb-line);
+  --color-line-strong: var(--pb-line-strong);
+
+  --color-ink: var(--pb-ink);
+  --color-ink-2: var(--pb-ink-2);
+  --color-muted: var(--pb-muted);
+
+  --color-teal: var(--pb-teal);
+  --color-teal-soft: var(--pb-teal-soft);
+  --color-amber: var(--pb-amber);
+  --color-amber-soft: var(--pb-amber-soft);
+  --color-crimson: var(--pb-crimson);
+  --color-crimson-soft: var(--pb-crimson-soft);
+  --color-cobalt: var(--pb-cobalt);
+  --color-cobalt-soft: var(--pb-cobalt-soft);
+  --color-on-accent: var(--pb-on-accent);
+
+  /* Semantic aliases used by validation UI */
+  --color-primary: var(--pb-teal);
+  --color-pass: var(--pb-teal);
+  --color-warning: var(--pb-amber);
+  --color-error: var(--pb-crimson);
+  --color-info: var(--pb-cobalt);
+
+  --shadow-bench: var(--pb-shadow);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--pb-bg);
+    color: var(--pb-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'tnum';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pb-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--pb-cobalt) 22%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Faint drafting-paper grid for canvases */
+  .bg-drafting-grid {
+    background-color: var(--pb-bg);
+    background-image:
+      linear-gradient(var(--pb-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--pb-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
